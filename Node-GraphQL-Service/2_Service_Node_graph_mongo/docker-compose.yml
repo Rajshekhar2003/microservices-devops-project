@@ -1,0 +1,27 @@
+services:
+  mongo-db:
+    image: mongo:7
+    container_name: mongo-db
+    ports:
+      - "27018:27017"
+
+    volumes:
+      - mongo_order_data:/data/db
+
+  node-graphql-app:
+    build: .
+    container_name: node-graphql-app
+
+    depends_on:
+      - mongo-db
+
+    ports:
+      - "8082:8082"
+
+    environment:
+      PORT: 8082
+      MONGO_URL: mongodb://mongo-db:27017/order_db
+      PRODUCT_SERVICE_URL: http://host.docker.internal:8081/api/products
+
+volumes:
+  mongo_order_data:

@@ -1,0 +1,21 @@
+# Docker Desktop internal files
+DockerData/
+
+# Java
+target/
+*.jar
+
+# Node
+node_modules/
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

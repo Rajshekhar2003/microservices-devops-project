@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-graphql-app
+  namespace: microservices
+spec:
+  type: NodePort
+  selector:
+    app: node-graphql-app
+  ports:
+    - port: 8082
+      targetPort: 8082
+      nodePort: 30082
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-graphql-app
+  namespace: microservices
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-graphql-app
+  template:
+    metadata:
+      labels:
+        app: node-graphql-app
+    spec:
+      containers:
+        - name: node-graphql-app
+          image: 2_service_node_graph_mongo-node-graphql-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8082
+          env:
+            - name: PORT
+              value: "8082"
+            - name: MONGO_URL
+              value: mongodb://mongo-db:27017/order_db
+            - name: PRODUCT_SERVICE_URL
+              value: http://spring-product-app:8081/api/products
